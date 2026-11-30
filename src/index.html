@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find recipes by ingredient, category, or get a random recipe.">
+    <title>Recipe Finder | Home</title>
+
+    <!--CSS links-->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--JS links-->
+    <script type="module" src="/js/main.js"></script>
+
+    <!--Google Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Momo+Signature&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="/images/pot.svg" alt="" width="40" height="40">
+            <span>Recipe Finder</span>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="favorites.html">★ Favorites</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search">
+            <form id="search-form">
+                <label for="ingredient">Ingredient</label>
+                <input type="text" id="ingredient" name="ingredient" placeholder="Type an ingredient..." required>
+                <button type="submit">Search</button>
+            </form>
+            <button type="button" id="random-button">Random recipe</button>
+        </section>
+
+        <section class="categories">
+            <h2>Categories</h2>
+            <ul id="category-list" class="card-grid"></ul>
+        </section>
+
+        <section class="results">
+            <h2 id="results-title">Results</h2>
+            <ul id="recipe-list" class="card-grid"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year"></span> Recipe Finder · Maylee Portales Picazo · WDD 330</p>
+        <p>Last modified: <span id="last-modified"></span></p>
+    </footer>
+</body>
+</html>

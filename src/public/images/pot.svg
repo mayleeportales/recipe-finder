@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Recipe Finder logo</title>
+  <!-- steam -->
+  <g fill="none" stroke="#A5CFBB" stroke-width="3" stroke-linecap="round">
+    <path d="M22 18c-3-4 3-6 0-10" />
+    <path d="M32 18c-3-4 3-6 0-10" />
+    <path d="M42 18c-3-4 3-6 0-10" />
+  </g>
+  <!-- lid -->
+  <rect x="28" y="20" width="8" height="5" rx="2" fill="#E79406" />
+  <rect x="12" y="24" width="40" height="5" rx="2.5" fill="#E79406" />
+  <!-- pot -->
+  <path d="M14 30h36v18a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#E86E23" />
+  <!-- handles -->
+  <rect x="6" y="34" width="9" height="5" rx="2.5" fill="#E73827" />
+  <rect x="49" y="34" width="9" height="5" rx="2.5" fill="#E73827" />
+</svg>
