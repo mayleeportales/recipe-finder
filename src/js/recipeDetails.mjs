@@ -1,5 +1,6 @@
 import { setFooterDates, getParam } from "./utils.mjs";
 import { getRecipeById } from "./mealdbData.mjs";
+import { isFavorite, addFavorite, removeFavorite } from "./favoriteRecipes.mjs";
 
 setFooterDates();
 
@@ -38,6 +39,7 @@ function recipeDetailsTemplate(recipe) {
     <h1>${recipe.strMeal}</h1>
     <p class="recipe-tags">${recipe.strCategory} · ${recipe.strArea}</p>
     <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" width="500" height="500" />
+    <button id="favorite-button" type="button"></button>
     <section class="ingredients">
         <h2>Ingredients</h2>
         <ul>${ingredients}</ul>
@@ -51,6 +53,27 @@ function recipeDetailsTemplate(recipe) {
         <ol>${steps}</ol>
     </section>
     `
+}
+
+function setupFavoriteButton(recipe) {
+    const button = document.getElementById("favorite-button");
+
+    function updateButton() {
+        const saved = isFavorite(recipe.idMeal);
+        button.textContent = saved ? "★ Saved to favorites" : "☆ Save to favorites";
+        button.setAttribute("aria-pressed", saved);
+    }
+
+    button.addEventListener("click", () => {
+        if (isFavorite(recipe.idMeal)) {
+            removeFavorite(recipe.idMeal);
+        } else {
+            addFavorite(recipe);
+        }
+        updateButton();
+    });
+
+    updateButton();
 }
 
 async function init() {
@@ -72,6 +95,7 @@ async function init() {
 
         document.title = `Recipe Finder | ${recipe.strMeal}`;
         container.innerHTML = recipeDetailsTemplate(recipe);
+        setupFavoriteButton(recipe);
     } catch (error) {
         container.innerHTML = `<p>${error.message}</p>`;
     }
