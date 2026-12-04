@@ -1,6 +1,7 @@
 import { setFooterDates, getParam } from "./utils.mjs";
 import { getRecipeById } from "./mealdbData.mjs";
 import { isFavorite, addFavorite, removeFavorite } from "./favoriteRecipes.mjs";
+import { getNutrition } from "./spoonacularData.mjs";
 
 setFooterDates();
 
@@ -24,7 +25,7 @@ function getSteps(instructions) {
     let steps = instructions.split(/\r?\n/).map((step) => step.trim()).filter((step) => /[a-z]/i.test(step));  
     
     // Some recipes come as one big paragraph: split it into sentences 
-    if (steps === 1) {
+    if (steps.length === 1) {
         steps = steps[0].split(". ").map((step) => (step.endsWith(".") ? step : `${step}.`));
     }
 
@@ -45,8 +46,11 @@ function recipeDetailsTemplate(recipe) {
         <ul>${ingredients}</ul>
     </section>
     <section class="nutrition">
-        <h2>Nutrition</h2>
-        <p>Coming soon.</p>
+      <h2>Estimated Nutrition</h2>
+      <div id="nutrition"><p>Loading nutrition...</p></div>
+      <p class="attribution">
+        Powered by <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">Spoonacular</a>
+      </p>
     </section>
     <section class="instructions">
         <h2>Instructions</h2>
@@ -76,6 +80,29 @@ function setupFavoriteButton(recipe) {
     updateButton();
 }
 
+async function showNutrition(recipeName) {
+    const box = document.getElementById("nutrition");
+
+    try {
+        const data = await getNutrition(recipeName);
+
+        if (!data.calories) {
+            box.innerHTML = "<p>Nutrition information is not available for this recipe.</p>";
+            return;
+        }
+
+        box.innerHTML = `
+        <ul class="nutrition-list">
+            <li><strong>${data.calories.value}</strong> calories</li>
+            <li><strong>${data.protein.value}${data.protein.unit}</strong> protein</li>
+            <li><strong>${data.carbs.value}${data.carbs.unit}</strong> carbs</li>
+            <li><strong>${data.fat.value}${data.fat.unit}</strong> fat</li>
+        </ul>`;
+    } catch (error) {
+        box.innerHTML = `<p>${error.message}</p>`
+    }
+}
+
 async function init() {
     const container = document.getElementById("recipe-details");
     const id = getParam("id");
@@ -96,9 +123,10 @@ async function init() {
         document.title = `Recipe Finder | ${recipe.strMeal}`;
         container.innerHTML = recipeDetailsTemplate(recipe);
         setupFavoriteButton(recipe);
+        showNutrition(recipe.strMeal);
     } catch (error) {
         container.innerHTML = `<p>${error.message}</p>`;
     }
 }
 
-init();
+init()

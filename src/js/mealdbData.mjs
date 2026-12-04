@@ -8,7 +8,7 @@ async function convertToJson(response) {
 }
 
 export async function searchByIngredient(ingredient) {
-    const response = await fetch(`${baseURL}filter.php?i=${encodeURIComponent(ingredient)}`,);
+    const response = await fetch(`${baseURL}filter.php?i=${encodeURIComponent(ingredient)}`);
     const data = await convertToJson(response);
     return data.meals || [];
 }
@@ -21,8 +21,7 @@ export async function getRandomRecipe() {
 
 export async function getRecipeById(id) {
     const response = await fetch(
-        `${baseURL}lookup.php?i=${encodeURIComponent(id)}`,
-    );
+        `${baseURL}lookup.php?i=${encodeURIComponent(id)}`);
 
     const data = await convertToJson(response);
     return data.meals ? data.meals[0] : null;
@@ -36,7 +35,7 @@ export async function getCategories() {
 }
 
 export async function searchByCategory(category) {
-    const response = await fetch(`${baseURL}filter.php?c=${encodeURIComponent(category)}`,);
+    const response = await fetch(`${baseURL}filter.php?c=${encodeURIComponent(category)}`);
 
     const data = await convertToJson(response);
     return data.meals || [];
