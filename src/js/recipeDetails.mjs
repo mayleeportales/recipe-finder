@@ -21,7 +21,7 @@ function getIngredients(recipe) {
 
 // Breaks the long instructions text into steps
 function getSteps(instructions) {
-    let steps = instructions.split(/\r?\n/).map((step) => step.trim()).filter((step) => step !== "");  
+    let steps = instructions.split(/\r?\n/).map((step) => step.trim()).filter((step) => /[a-z]/i.test(step));  
     
     // Some recipes come as one big paragraph: split it into sentences 
     if (steps === 1) {

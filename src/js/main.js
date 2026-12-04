@@ -1,6 +1,6 @@
 import { setFooterDates } from "./utils.mjs";
-import { searchByIngredient, getRandomRecipe } from "./mealdbData.mjs";
-import { renderRecipeList } from "./recipeList.mjs";
+import { searchByIngredient, getRandomRecipe, getCategories, searchByCategory } from "./mealdbData.mjs";
+import { renderRecipeList, renderCategoryList } from "./recipeList.mjs";
 
 setFooterDates();
 
@@ -36,4 +36,26 @@ if (randomButton) {
         resultsTitle.textContent = "Your random recipe";
         renderRecipeList(recipeList, [recipe]);
     });
+}
+
+const categoryList = document.getElementById("category-list");
+
+async function showCategories() {
+    const categories = await getCategories();
+    renderCategoryList(categoryList, categories);
+
+    categoryList.querySelectorAll(".category-card").forEach((button) => {
+        button.addEventListener("click", async () => {
+            const category = button.dataset.category;
+            const recipes = await searchByCategory(category);
+            resultsTitle.hidden = false;
+            resultsTitle.textContent = `${category} recipes (${recipes.length})`;
+            renderRecipeList(recipeList, recipes);
+            resultsTitle.scrollIntoView({behavior : "smooth"});
+        });
+    });
+}
+
+if (categoryList) {
+    showCategories();
 }

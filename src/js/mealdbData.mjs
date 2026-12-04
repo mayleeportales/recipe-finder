@@ -27,3 +27,17 @@ export async function getRecipeById(id) {
     const data = await convertToJson(response);
     return data.meals ? data.meals[0] : null;
 }
+
+export async function getCategories() {
+    const response = await fetch(`${baseURL}categories.php`);
+    const data = await convertToJson(response);
+    
+    return data.categories || [];
+}
+
+export async function searchByCategory(category) {
+    const response = await fetch(`${baseURL}filter.php?c=${encodeURIComponent(category)}`,);
+
+    const data = await convertToJson(response);
+    return data.meals || [];
+}
