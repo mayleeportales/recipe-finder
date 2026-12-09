@@ -1,0 +1,387 @@
+:root {
+  --primary-color: #e86e23;     /* orange: main buttons */
+  --secondary-color: #a5cfbb;   /* mint: header and soft backgrounds */
+  --accent-color: #e7ac06;      /* mustard: highlights and focus */
+  --hover-color: #e79406;       /* amber: buttons on hover */
+  --danger-color: #e73827;      /* red: remove buttons and errors */
+
+  --text-color: #1f1f1f;
+  --background-color: #fffaf3;
+  --surface-color: #ffffff;     /* cards */
+
+  --heading-font: "Momo Signature", cursive;
+  --body-font: "Karla", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--body-font);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-size: 1.20rem
+}
+
+h1, h2 {
+    font-family: var(--heading-font);
+    font-weight: 400;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+    flex: 1;
+    width: 100%;
+}
+
+/*========= Header ==========*/
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--secondary-color);
+}
+
+.current {
+    border: 2px solid var(--surface-color);
+    border-radius: 8px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-color);
+    text-decoration: none;
+    font-family: var(--heading-font);
+    font-size: 1.75rem;
+}
+
+nav ul {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+}
+
+nav a:hover, nav a:focus-visible {
+    background-color: var(--surface-color);
+}
+
+.menu-ham {
+    padding: 0.25rem 0.6rem;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-color);
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+#main-nav {
+    display: none;
+    width: 100%;
+}
+
+#main-nav.open {
+    display: block;
+}
+
+#main-nav ul {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    align-items: flex-end;
+}
+
+@media (min-width: 700px) {
+    .menu-ham {
+        display: none;
+    }
+
+    #main-nav {
+        display: block;
+        width: auto;
+    }
+
+    #main-nav ul {
+        flex-direction: row;
+        gap: 1rem;
+        padding-top: 0;
+        align-items: center;
+    }
+}
+
+/*========= Buttons ==========*/
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.search button, #favorite-button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.search button:hover, #favorite-button:hover {
+    background-color: var(--hover-color);
+}
+
+#random-button {
+    background-color: var(--secondary-color);
+}
+
+/*========= Search ==========*/
+.search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin: 1rem 0 2rem;
+}
+
+#search-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+#search-form label {
+    width: 100%;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+#search-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.6rem;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 2px solid var(--secondary-color);
+    border-radius: 6px;
+}
+
+#search-form input:focus {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 1px;
+}
+
+/*========= Card grid ==========*/
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 700px) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/*========= Category cards ==========*/
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.category-card:hover, .category-card:focus-visible {
+    border-color: var(--primary-color);
+}
+
+/*========= Recipe cards ==========*/
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--surface-color);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+.recipe-card a {
+    color: var(--text-color);
+    text-decoration: none;
+    flex: 1;
+}
+
+.recipe-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.recipe-card h3 {
+    margin: 0;
+    padding: 0.75rem;
+    font-size: 1rem;
+}
+
+.remove-button {
+    margin: 0 0.75rem 0.57rem;
+    padding: 0.5rem;
+    border: 2px solid var(--danger-color);
+    border-radius: 6px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.remove-button:hover, .remove-button:focus-visible {
+    background-color: var(--background-color)
+}
+
+/*========= Recipe details ==========*/
+.recipe-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    max-width: 500px;
+    grid-area: photo;
+    align-self: start;
+}
+
+.recipe-photo img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.recipe-details h1 {
+    grid-area: title;
+    margin-bottom: 0;
+}
+
+.recipe-tags {
+    grid-area: tags;
+    margin-top: 0;
+    font-weight: 700;
+}
+
+.ingredients {
+    grid-area: ingredients;
+}
+
+.nutrition {
+    grid-area: nutrition;
+}
+
+.instructions {
+    grid-area: instructions;
+}
+
+#recipe-details {
+    @media (min-width: 700px) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 2rem;
+        grid-template-areas: 
+        "title title"
+        "tags tags"
+        "photo ingredients"
+        "photo nutrition"
+        "instructions instructions";
+    }
+}
+
+.nutrition-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.nutrition-list li {
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    background-color: var(--secondary-color);
+}
+
+.attribution {
+    font-size: 0.85rem;
+}
+
+.instructions li {
+    margin-bottom: 0.75rem;
+}
+
+/*========= Footer ==========*/
+footer {
+    padding: 1rem;
+    text-align: center;
+    background-color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0.25rem 0;
+    font-size: 1rem;
+}
+
+/*========= Animation ==========*/
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.recipe-card, .category-card {
+    animation: fade-in-up 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recipe-card, .category-card {
+        animation: none;
+    }
+}

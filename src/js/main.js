@@ -1,8 +1,9 @@
-import { setFooterDates } from "./utils.mjs";
+import { setFooterDates, setupMenu } from "./utils.mjs";
 import { searchByIngredient, getRandomRecipe, getCategories, searchByCategory } from "./mealdbData.mjs";
 import { renderRecipeList, renderCategoryList } from "./recipeList.mjs";
 
 setFooterDates();
+setupMenu();
 
 const searchForm = document.getElementById("search-form");
 const recipeList = document.getElementById("recipe-list");

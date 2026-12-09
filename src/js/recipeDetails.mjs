@@ -1,9 +1,10 @@
-import { setFooterDates, getParam } from "./utils.mjs";
+import { setFooterDates, getParam, setupMenu } from "./utils.mjs";
 import { getRecipeById } from "./mealdbData.mjs";
 import { isFavorite, addFavorite, removeFavorite } from "./favoriteRecipes.mjs";
 import { getNutrition } from "./spoonacularData.mjs";
 
 setFooterDates();
+setupMenu();
 
 // Joins the 20 separate ingredient fields into one list
 function getIngredients(recipe) {
@@ -39,8 +40,10 @@ function recipeDetailsTemplate(recipe) {
     return `
     <h1>${recipe.strMeal}</h1>
     <p class="recipe-tags">${recipe.strCategory} · ${recipe.strArea}</p>
-    <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" width="500" height="500" />
-    <button id="favorite-button" type="button"></button>
+    <div class="recipe-photo">
+        <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" width="500" height="500" />
+        <button id="favorite-button" type="button"></button>
+    </div>
     <section class="ingredients">
         <h2>Ingredients</h2>
         <ul>${ingredients}</ul>

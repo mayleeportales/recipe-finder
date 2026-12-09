@@ -1,7 +1,8 @@
-import { setFooterDates } from "./utils.mjs";
+import { setFooterDates, setupMenu } from "./utils.mjs";
 import { getFavorites, removeFavorite } from "./favoriteRecipes.mjs";
 
 setFooterDates();
+setupMenu();
 
 const list = document.getElementById("favorites-list");
 const message = document.getElementById("favorites-message");
