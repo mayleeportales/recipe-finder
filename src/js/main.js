@@ -25,6 +25,8 @@ if (searchForm) {
             resultsTitle.textContent = `Recipes with "${ingredient}" (${recipes.length})`;
             renderRecipeList(recipeList, recipes);
         }
+
+        resultsTitle.scrollIntoView({ behavior: "smooth"});
     });
 } 
 
@@ -36,6 +38,7 @@ if (randomButton) {
         resultsTitle.hidden = false;
         resultsTitle.textContent = "Your random recipe";
         renderRecipeList(recipeList, [recipe]);
+        resultsTitle.scrollIntoView({ behavior: "smooth"});
     });
 }
 
